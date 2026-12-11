@@ -2,11 +2,12 @@ import "../assets/css/projects.css";
 import json from "../assets/projetos/projetos.json";
 import { ExternalIcon, GitHubIcon, GlobeIcon } from "../components/icons";
 import { revealDelay } from "../hooks/useReveal";
+import { format, useI18n } from "../i18n/context";
 
 interface ProjectItem {
+  /** Also the key of the description in src/i18n/locales/*.json (projects.descriptions). */
   id: number;
   titulo: string;
-  descricao: string;
   ferramentas: string[];
   link: string;
   imagem: string;
@@ -61,20 +62,27 @@ const projects: ProjectItem[] = (json as ProjectsData).itens.map((item) => ({
 }));
 
 function ProjectsPage() {
+  const { locale, t } = useI18n();
+  const descriptions: Record<string, string | undefined> = t.projects.descriptions;
+
   return (
     <section id="projects" className="projects section">
       <div className="container">
         <header className="section-head center reveal">
-          <p className="eyebrow">Portfólio</p>
-          <h2 className="section-title">Meus projetos</h2>
-          <p className="section-subtitle">
-            Uma seleção de projetos em back-end, web e mobile.
-          </p>
+          <p className="eyebrow">{t.projects.eyebrow}</p>
+          <h2 className="section-title">{t.projects.title}</h2>
+          <p className="section-subtitle">{t.projects.subtitle}</p>
         </header>
 
         <ul className="projects-grid">
           {projects.map((project, index) => {
             const imageUrl = resolveImage(project.imagem);
+            const description = descriptions[project.id];
+            if (!description && import.meta.env.DEV) {
+              console.warn(
+                `[i18n] Missing projects.descriptions["${project.id}"] for locale "${locale}"`
+              );
+            }
             return (
               <li
                 key={project.id}
@@ -103,10 +111,10 @@ function ProjectsPage() {
 
                 <div className="project-body">
                   <h3 className="project-title">{project.titulo}</h3>
-                  <p className="project-description">{project.descricao}</p>
+                  {description && <p className="project-description">{description}</p>}
 
                   {project.ferramentas.length > 0 && (
-                    <ul className="project-tech" aria-label="Tecnologias usadas">
+                    <ul className="project-tech" aria-label={t.projects.techLabel}>
                       {project.ferramentas.map((tech) => {
                         const name = techName(tech);
                         return (
@@ -128,16 +136,22 @@ function ProjectsPage() {
                     {project.tipo === "site" ? (
                       <>
                         <GlobeIcon width={18} height={18} />
-                        Ver site
+                        {t.projects.viewSite}
                         <ExternalIcon width={15} height={15} className="project-link-ext" />
-                        <span className="sr-only"> do {project.titulo} (abre em nova aba)</span>
+                        <span className="sr-only">
+                          {" "}
+                          {format(t.projects.viewSiteSr, { title: project.titulo })}
+                        </span>
                       </>
                     ) : (
                       <>
                         <GitHubIcon width={18} height={18} />
-                        Ver código
+                        {t.projects.viewCode}
                         <ExternalIcon width={15} height={15} className="project-link-ext" />
-                        <span className="sr-only"> de {project.titulo} no GitHub (abre em nova aba)</span>
+                        <span className="sr-only">
+                          {" "}
+                          {format(t.projects.viewCodeSr, { title: project.titulo })}
+                        </span>
                       </>
                     )}
                   </a>
@@ -155,7 +169,7 @@ function ProjectsPage() {
             className="btn btn-secondary"
           >
             <GitHubIcon width={18} height={18} />
-            Ver todos no GitHub
+            {t.projects.viewAll}
           </a>
         </div>
       </div>

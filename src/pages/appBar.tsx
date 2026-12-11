@@ -2,14 +2,13 @@ import { useEffect, useState } from "react";
 import "../assets/css/appBar.css";
 import img from "../assets/imgs/logo.png";
 import { CloseIcon, MenuIcon } from "../components/icons";
+import LanguageSwitcher from "../components/languageSwitcher";
+import { useI18n } from "../i18n/context";
 
-const links = [
-  { id: "home", label: "Início" },
-  { id: "about", label: "Sobre" },
-  { id: "projects", label: "Projetos" },
-];
+const links = ["home", "about", "projects"] as const;
 
 function AppBar() {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
@@ -25,7 +24,7 @@ function AppBar() {
   // Highlight the section currently in view.
   useEffect(() => {
     const sections = links
-      .map(({ id }) => document.getElementById(id))
+      .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
 
     const observer = new IntersectionObserver(
@@ -66,33 +65,40 @@ function AppBar() {
           <span>Erick Dutra</span>
         </a>
 
-        <button
-          type="button"
-          className="appbar-toggle"
-          aria-expanded={open}
-          aria-controls="main-nav"
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <CloseIcon width={22} height={22} /> : <MenuIcon width={22} height={22} />}
-        </button>
+        {/* DOM order (toggle → nav → switcher) is the Tab order: on desktop the
+            toggle is hidden, so links come before the switcher, as on screen; on
+            mobile the toggle leads straight into the menu it opens. */}
+        <div className="appbar-actions">
+          <button
+            type="button"
+            className="appbar-toggle"
+            aria-expanded={open}
+            aria-controls="main-nav"
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <CloseIcon width={22} height={22} /> : <MenuIcon width={22} height={22} />}
+          </button>
 
-        <nav id="main-nav" className="appbar-nav" aria-label="Navegação principal">
-          <ul>
-            {links.map(({ id, label }) => (
-              <li key={id}>
-                <a
-                  href={`#${id}`}
-                  className={active === id ? "is-active" : undefined}
-                  aria-current={active === id ? "true" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav id="main-nav" className="appbar-nav" aria-label={t.nav.label}>
+            <ul>
+              {links.map((id) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className={active === id ? "is-active" : undefined}
+                    aria-current={active === id ? "true" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    {t.nav[id]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <LanguageSwitcher />
+        </div>
       </div>
     </header>
   );

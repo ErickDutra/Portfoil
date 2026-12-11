@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "Erick Dutra · Full Stack Developer",
+    "description": "Erick Dutra's portfolio. Full Stack developer focused on back-end (TypeScript, Node.js, Java, Spring Boot), with React on the front-end and Flutter for mobile."
+  },
+  "common": {
+    "newTab": "(opens in a new tab)",
+    "skipToContent": "Skip to content"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "eyebrow": "Full Stack Developer",
+    "greeting": "Hi, I'm",
+    "stackLabel": "Main technologies",
+    "duckAlt": "Pixel art duck coding on a laptop",
+    "scrollHint": "Scroll to the About section",
+    "viewProjects": "View projects",
+    "resume": "Resume",
+    "resumeFile": "Resume-Erick-Dutra.pdf",
+    "resumeFallback": "{label} (PT)"
+  },
+  "about": {
+    "windowTitle": "erick@dev: ~/about-me",
+    "photoAlt": "Photo of Erick Dutra",
+    "eyebrow": "About",
+    "title": "About me",
+    "paragraphs": [
+      "I've been a developer for 3 years, focused on the **back-end** and on making different systems work well together.",
+      "Day to day, I work on business logic and integrations: I build services in **TypeScript** and **Node.js**, integrate with tax systems, and write and optimize queries in **PostgreSQL**. I also help build products with **LLMs and AI agents**, and I worked on migrating a legacy **Java** system to a more modern stack, which made it easier to maintain and improved its performance. Beyond the code, I mentor the interns who join the team and help them settle in.",
+      "Outside of work, I like turning ideas into real projects, like **MyEvent**, an event management platform built with React and TypeScript, with a CI/CD pipeline running automated tests."
+    ],
+    "skillAreas": {
+      "backend": "Back-end",
+      "frontend": "Front-end",
+      "mobile": "Mobile",
+      "dataDevops": "Data & DevOps"
+    },
+    "contactsLabel": "Social media",
+    "restApis": "REST APIs"
+  },
+  "projects": {
+    "eyebrow": "Portfolio",
+    "title": "My projects",
+    "subtitle": "A selection of back-end, web and mobile projects.",
+    "techLabel": "Technologies used",
+    "viewSite": "View site",
+    "viewSiteSr": "for {title} (opens in a new tab)",
+    "viewCode": "View code",
+    "viewCodeSr": "for {title} on GitHub (opens in a new tab)",
+    "viewAll": "View all on GitHub",
+    "descriptions": {
+      "0": "Event management platform: plan every detail and track your event's registrations and results in one place.",
+      "1": "React app that consumes the TMDB API.",
+      "2": "Inventory management app built with Flutter.",
+      "3": "User authentication API built with Java and Spring Boot."
+    }
+  },
+  "footer": {
+    "madeWith": "Built with React and TypeScript.",
+    "backToTop": "Back to top"
+  }
+}

@@ -4,14 +4,16 @@ import About from "./pages/about.tsx";
 import ProjectsPage from "./pages/projects.tsx";
 import Footer from "./components/footer.tsx";
 import { useReveal } from "./hooks/useReveal.ts";
+import { useI18n } from "./i18n/context.ts";
 
 function App() {
   useReveal();
+  const { t } = useI18n();
 
   return (
     <div className="app">
       <a href="#main" className="skip-link">
-        Pular para o conteúdo
+        {t.common.skipToContent}
       </a>
       <AppBar />
       <main id="main">

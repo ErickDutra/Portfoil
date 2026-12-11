@@ -3,26 +3,34 @@ import "../assets/css/about.css";
 import CodeWindow from "../components/codeWindow";
 import ItensContact from "../components/itensContact";
 import { revealDelay } from "../hooks/useReveal";
+import { useI18n, type Messages } from "../i18n/context";
+import RichText from "../i18n/RichText";
 
-const skills = [
+type SkillArea = keyof Messages["about"]["skillAreas"];
+
+// Tech names stay the same in every language; only "REST APIs" is translated.
+const getSkills = (t: Messages): { area: SkillArea; items: string[] }[] => [
   {
-    area: "Back-end",
-    items: ["Java", "Spring Boot", "TypeScript", "Node.js", "RabbitMQ", "APIs REST"],
+    area: "backend",
+    items: ["Java", "Spring Boot", "TypeScript", "Node.js", "RabbitMQ", t.about.restApis],
   },
-  { area: "Front-end", items: ["React", "TypeScript"] },
-  { area: "Mobile", items: ["Flutter", "Dart"] },
-  { area: "Dados & DevOps", items: ["PostgreSQL", "MySQL", "Docker"] },
+  { area: "frontend", items: ["React", "TypeScript"] },
+  { area: "mobile", items: ["Flutter", "Dart"] },
+  { area: "dataDevops", items: ["PostgreSQL", "MySQL", "Docker"] },
 ];
 
 function About() {
+  const { t } = useI18n();
+  const skills = getSkills(t);
+
   return (
     <section id="about" className="about section">
       <div className="about-inner container">
         <div className="about-photo reveal">
-          <CodeWindow title="erick@dev: ~/sobre-mim">
+          <CodeWindow title={t.about.windowTitle}>
             <img
               src={img}
-              alt="Foto de Erick Dutra"
+              alt={t.about.photoAlt}
               width={720}
               height={960}
               loading="lazy"
@@ -34,36 +42,22 @@ function About() {
 
         <div className="about-content">
           <header className="reveal">
-            <p className="eyebrow">Sobre</p>
-            <h2 className="section-title">Sobre mim</h2>
+            <p className="eyebrow">{t.about.eyebrow}</p>
+            <h2 className="section-title">{t.about.title}</h2>
           </header>
 
           <div className="about-text reveal" style={revealDelay(0.08)}>
-            <p>
-              Sou desenvolvedor há quase 3 anos, com foco em <strong>back-end</strong> e em
-              fazer sistemas diferentes funcionarem bem juntos.
-            </p>
-            <p>
-              No dia a dia, cuido de regras de negócio e integrações: desenvolvo serviços em{" "}
-              <strong>TypeScript</strong> e <strong>Node.js</strong>, faço integrações
-              com sistemas fiscais e crio e otimizo queries no{" "}
-              <strong>PostgreSQL</strong>. Também participo do desenvolvimento de produtos
-              com <strong>LLMs e agentes de IA</strong> e atuei na migração de um sistema
-              legado em <strong>Java</strong> para uma stack mais moderna, o que facilitou a
-              manutenção e melhorou a performance. Além do código, acompanho os estagiários
-              que chegam ao time e ajudo na adaptação deles.
-            </p>
-            <p>
-              Fora do trabalho, gosto de tirar projetos do papel, como o{" "}
-              <strong>MyEvent</strong>, uma plataforma de eventos feita com React,
-              TypeScript e CI/CD com testes automatizados.
-            </p>
+            {t.about.paragraphs.map((paragraph, i) => (
+              <p key={i}>
+                <RichText text={paragraph} />
+              </p>
+            ))}
           </div>
 
           <dl className="skills-grid reveal" style={revealDelay(0.14)}>
             {skills.map(({ area, items }) => (
               <div key={area} className="skill-card">
-                <dt>{area}</dt>
+                <dt>{t.about.skillAreas[area]}</dt>
                 <dd>
                   <ul className="chip-list">
                     {items.map((i) => (

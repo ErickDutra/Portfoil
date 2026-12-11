@@ -3,7 +3,6 @@
         {
             "id": 0,
             "titulo": "MyEvent",
-            "descricao": "Plataforma de gestão de eventos: planeje cada detalhe, acompanhe as inscrições e os resultados do seu evento em um só lugar.",
             "ferramentas": [
                 "https://skillicons.dev/icons?i=react",
                 "https://skillicons.dev/icons?i=typescript"
@@ -15,7 +14,6 @@
         {
             "id": 1,
             "titulo": "OnMovie",
-            "descricao": "Projeto desenvolvido em React consumindo Api da TMDB.",
             "ferramentas": [
                 "https://skillicons.dev/icons?i=react",
                 "https://skillicons.dev/icons?i=typescript"
@@ -26,7 +24,6 @@
         {
             "id": 2,
             "titulo": "Stock App",
-            "descricao": "Projeto desenvolvido em Flutter, para gerenciamento de estoque.",
             "ferramentas": [
                 "https://skillicons.dev/icons?i=flutter",
                 "https://skillicons.dev/icons?i=dart"
@@ -36,8 +33,7 @@
         },
         {
             "id": 3,
-            "titulo": "Api Login",
-            "descricao": "Projeto desenvolvido em Java, utilizando Spring Boot, para autenticação de usuários.",
+            "titulo": "API Login",
             "ferramentas": [
                 "https://skillicons.dev/icons?i=java",
                 "https://skillicons.dev/icons?i=spring"

@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "title": "Erick Dutra · Sviluppatore Full Stack",
+    "description": "Portfolio di Erick Dutra, sviluppatore Full Stack specializzato in back-end (TypeScript, Node.js, Java, Spring Boot), front-end con React e mobile con Flutter."
+  },
+  "common": {
+    "newTab": "(si apre in una nuova scheda)",
+    "skipToContent": "Vai al contenuto"
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "nav": {
+    "label": "Navigazione principale",
+    "home": "Home",
+    "about": "Chi sono",
+    "projects": "Progetti",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu"
+  },
+  "home": {
+    "eyebrow": "Sviluppatore Full Stack",
+    "greeting": "Ciao, sono",
+    "stackLabel": "Tecnologie principali",
+    "duckAlt": "Papera in pixel art che programma su un portatile",
+    "scrollHint": "Scorri alla sezione Chi sono",
+    "viewProjects": "Vedi i progetti",
+    "resume": "Curriculum",
+    "resumeFile": "Curriculum-Erick-Dutra.pdf",
+    "resumeFallback": "{label} (PT)"
+  },
+  "about": {
+    "windowTitle": "erick@dev: ~/chi-sono",
+    "photoAlt": "Foto di Erick Dutra",
+    "eyebrow": "Profilo",
+    "title": "Chi sono",
+    "paragraphs": [
+      "Sono sviluppatore da 3 anni e mi concentro sul **back-end** e sul far dialogare bene sistemi diversi.",
+      "Nel lavoro di tutti i giorni mi occupo di logica di business e integrazioni: sviluppo servizi in **TypeScript** e **Node.js**, realizzo integrazioni con sistemi fiscali e scrivo e ottimizzo query su **PostgreSQL**. Partecipo anche allo sviluppo di prodotti con **LLM e agenti di IA** e ho lavorato alla migrazione di un sistema legacy in **Java** verso uno stack più moderno, rendendone più semplice la manutenzione e migliorandone le prestazioni. Oltre al codice, seguo i tirocinanti che entrano nel team e li aiuto ad ambientarsi.",
+      "Fuori dal lavoro, mi piace trasformare le idee in progetti concreti, come **MyEvent**, una piattaforma di gestione eventi realizzata con React e TypeScript, con pipeline CI/CD e test automatizzati."
+    ],
+    "skillAreas": {
+      "backend": "Back-end",
+      "frontend": "Front-end",
+      "mobile": "Mobile",
+      "dataDevops": "Dati e DevOps"
+    },
+    "contactsLabel": "Profili social",
+    "restApis": "API REST"
+  },
+  "projects": {
+    "eyebrow": "Portfolio",
+    "title": "I miei progetti",
+    "subtitle": "Una selezione di progetti back-end, web e mobile.",
+    "techLabel": "Tecnologie utilizzate",
+    "viewSite": "Vedi il sito",
+    "viewSiteSr": "di {title} (si apre in una nuova scheda)",
+    "viewCode": "Vedi il codice",
+    "viewCodeSr": "di {title} su GitHub (si apre in una nuova scheda)",
+    "viewAll": "Vedi tutti su GitHub",
+    "descriptions": {
+      "0": "Piattaforma per la gestione di eventi: pianifica ogni dettaglio e segui iscrizioni e risultati del tuo evento in un unico posto.",
+      "1": "Progetto sviluppato in React che utilizza l'API di TMDB.",
+      "2": "Progetto sviluppato in Flutter per la gestione del magazzino.",
+      "3": "Progetto sviluppato in Java con Spring Boot per l'autenticazione degli utenti."
+    }
+  },
+  "footer": {
+    "madeWith": "Realizzato con React e TypeScript.",
+    "backToTop": "Torna su"
+  }
+}

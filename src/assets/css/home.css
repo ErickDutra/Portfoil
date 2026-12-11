@@ -38,13 +38,6 @@
     display: inline-block;
 }
 
-.home-lead {
-    max-width: 56ch;
-    font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
-    line-height: 1.7;
-    color: var(--text-muted);
-}
-
 .home-stack {
     margin-top: 0.25rem;
 }
@@ -131,10 +124,6 @@
 
     .home-content .eyebrow::before {
         display: none;
-    }
-
-    .home-lead {
-        margin-inline: auto;
     }
 
     .home-stack,
