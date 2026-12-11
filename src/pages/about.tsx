@@ -1,42 +1,88 @@
-import img from "../assets/imgs/foto.png";
+import img from "../assets/imgs/foto-sobre.jpg";
 import "../assets/css/about.css";
+import CodeWindow from "../components/codeWindow";
 import ItensContact from "../components/itensContact";
+import { revealDelay } from "../hooks/useReveal";
+
+const skills = [
+  {
+    area: "Back-end",
+    items: ["Java", "Spring Boot", "TypeScript", "Node.js", "RabbitMQ", "APIs REST"],
+  },
+  { area: "Front-end", items: ["React", "TypeScript"] },
+  { area: "Mobile", items: ["Flutter", "Dart"] },
+  { area: "Dados & DevOps", items: ["PostgreSQL", "MySQL", "Docker"] },
+];
+
 function About() {
   return (
-    <div id="about" className="about ">
-      <div className="about-image ">
-        <img src={img} alt="Erick Dutra - Desenvolvedor Full Stack" />
-        <div className="image-overlay">
-          <div className="tech-badge">Java</div>
-          <div className="tech-badge">TypeScript</div>
-          <div className="tech-badge">React</div>
+    <section id="about" className="about section">
+      <div className="about-inner container">
+        <div className="about-photo reveal">
+          <CodeWindow title="erick@dev: ~/sobre-mim">
+            <img
+              src={img}
+              alt="Foto de Erick Dutra"
+              width={720}
+              height={960}
+              loading="lazy"
+              decoding="async"
+            />
+          </CodeWindow>
+          <div className="about-photo-glow" aria-hidden="true" />
+        </div>
+
+        <div className="about-content">
+          <header className="reveal">
+            <p className="eyebrow">Sobre</p>
+            <h2 className="section-title">Sobre mim</h2>
+          </header>
+
+          <div className="about-text reveal" style={revealDelay(0.08)}>
+            <p>
+              Sou desenvolvedor há quase 3 anos, com foco em <strong>back-end</strong> e em
+              fazer sistemas diferentes funcionarem bem juntos.
+            </p>
+            <p>
+              No dia a dia, cuido de regras de negócio e integrações: desenvolvo serviços em{" "}
+              <strong>TypeScript</strong> e <strong>Node.js</strong>, faço integrações
+              com sistemas fiscais e crio e otimizo queries no{" "}
+              <strong>PostgreSQL</strong>. Também participo do desenvolvimento de produtos
+              com <strong>LLMs e agentes de IA</strong> e atuei na migração de um sistema
+              legado em <strong>Java</strong> para uma stack mais moderna, o que facilitou a
+              manutenção e melhorou a performance. Além do código, acompanho os estagiários
+              que chegam ao time e ajudo na adaptação deles.
+            </p>
+            <p>
+              Fora do trabalho, gosto de tirar projetos do papel, como o{" "}
+              <strong>MyEvent</strong>, uma plataforma de eventos feita com React,
+              TypeScript e CI/CD com testes automatizados.
+            </p>
+          </div>
+
+          <dl className="skills-grid reveal" style={revealDelay(0.14)}>
+            {skills.map(({ area, items }) => (
+              <div key={area} className="skill-card">
+                <dt>{area}</dt>
+                <dd>
+                  <ul className="chip-list">
+                    {items.map((i) => (
+                      <li key={i} className="chip">
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="reveal" style={revealDelay(0.2)}>
+            <ItensContact />
+          </div>
         </div>
       </div>
-      <div className="about-content ">
-        <div className="about-header">
-          <h2>Sobre Mim</h2>
-          <div className="underline"></div>
-        </div>
-        <div className="about-text">
-          <p className="intro">
-            Olá! Sou <span className="highlight">Erick Dutra</span>,
-            desenvolvedor apaixonado por criar soluções tecnológicas que sejam
-            inovadoras e eficientes. Atuo no <b>Back-end</b> com <b>Java</b> e{" "}
-            <b>Spring Boot</b>, construindo APIs seguras e escaláveis, e também
-            tenho experiência com <b>TypeScript</b> em aplicações modernas e
-            performáticas. No mobile, utilizo <b>Flutter</b> para desenvolver
-            apps multiplataforma, enquanto no <b>Front-end</b> trabalho com{" "}
-            <b>React</b> para criar interfaces dinâmicas e responsivas. Minha
-            experiência vai desde a arquitetura de sistemas até a integração com
-            clientes e a personalização de relatórios. Além disso, possuo
-            conhecimento sólido em bancos de dados como <b>PostgreSQL</b> e{" "}
-            <b>MySQL</b>, e utilizo <b>Docker</b> para containerização e
-            práticas de DevOps.
-          </p>
-        </div>
-        <ItensContact />
-      </div>
-    </div>
+    </section>
   );
 }
 

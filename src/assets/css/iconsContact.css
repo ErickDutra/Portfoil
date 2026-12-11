@@ -1,104 +1,59 @@
-.icons-contact{
+.icons-contact {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 2rem;
-    gap: 1.5rem;
     flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
 }
 
-.icons-contact a{
-    position: relative;
-    display: flex;
-    justify-content: center;
+.contact-link {
+    display: inline-flex;
     align-items: center;
-    text-decoration: none;
-    transition: transform 0.3s ease;
+    gap: 0.75rem;
+    min-height: 56px;
+    padding: 0.55rem 1.1rem 0.55rem 0.55rem;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
 }
 
-
-.icons-contact a img{
-    width: 60px;
-    height: 60px;
+.contact-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #3F6188, #008AE0);
-    padding: 12px;
-    box-shadow: 0 8px 25px rgba(0, 138, 224, 0.3);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    filter: brightness(1.1);
+    background: linear-gradient(145deg, var(--primary), #3F6188);
+    color: #fff;
 }
 
-.icons-contact a:hover {
-    transform: translateY(-8px) scale(1.1);
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
 }
 
-.icons-contact a img:hover {
-    background: linear-gradient(145deg, #008AE0, #3F6188);
-    box-shadow: 0 15px 40px rgba(0, 138, 224, 0.6);
-    border-color: rgba(255, 255, 255, 0.3);
-    filter: brightness(1.3);
+.contact-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text);
 }
 
-
-.icons-contact a:nth-child(1) img {
-    animation: subtlePulse 3s ease-in-out infinite;
-    animation-delay: 0s;
+.contact-handle {
+    font-size: 0.8rem;
+    color: var(--text-subtle);
 }
 
-.icons-contact a:nth-child(2) img {
-    animation: subtlePulse 3s ease-in-out infinite;
-    animation-delay: 0.5s;
-}
-
-.icons-contact a:nth-child(3) img {
-    animation: subtlePulse 3s ease-in-out infinite;
-    animation-delay: 1s;
-}
-
-.icons-contact a:nth-child(4) img {
-    animation: subtlePulse 3s ease-in-out infinite;
-    animation-delay: 1.5s;
-}
-
-
-@keyframes subtlePulse {
-    0%, 100% {
-        box-shadow: 0 8px 25px rgba(0, 138, 224, 0.3);
-    }
-    50% {
-        box-shadow: 0 8px 25px rgba(0, 138, 224, 0.5);
+@media (hover: hover) {
+    .contact-link:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        background: var(--surface-hover);
     }
 }
 
-
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .icons-contact {
-        margin-top: 1.5rem;
-        gap: 1rem;
-    }
-    
-    .icons-contact a img {
-        width: 50px;
-        height: 50px;
-        padding: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .icons-contact {
-        margin-top: 1rem;
-        gap: 0.8rem;
-    }
-    
-    .icons-contact a img {
-        width: 45px;
-        height: 45px;
-        padding: 8px;
-    }
-    
-    .icons-contact a:hover {
-        transform: translateY(-5px) scale(1.05);
+        justify-content: center;
     }
 }

@@ -1,0 +1,29 @@
+.footer {
+    border-top: 1px solid var(--border);
+    padding-block: 1.75rem;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-copy {
+    font-size: 0.9rem;
+    color: var(--text-subtle);
+}
+
+.footer-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}

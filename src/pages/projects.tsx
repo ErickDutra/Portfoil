@@ -1,157 +1,165 @@
-import { useEffect, useState } from "react";
 import "../assets/css/projects.css";
 import json from "../assets/projetos/projetos.json";
+import { ExternalIcon, GitHubIcon, GlobeIcon } from "../components/icons";
+import { revealDelay } from "../hooks/useReveal";
 
-class ProjectItem {
+interface ProjectItem {
   id: number;
   titulo: string;
   descricao: string;
   ferramentas: string[];
   link: string;
   imagem: string;
-  constructor(
-    id: number,
-    titulo: string,
-    descricao: string,
-    ferramentas: string[],
-    link: string,
-    imagem: string
-  ) {
-    this.id = id;
-    this.titulo = titulo;
-    this.descricao = descricao;
-    this.ferramentas = ferramentas;
-    this.link = link;
-    this.imagem = imagem;
-  }
+  /** "site": link goes to the live site (private repo). Default: GitHub repo. */
+  tipo?: "site" | "repositorio";
 }
 
-interface ProfileData {
-  itens: {
-    id: number;
-    titulo: string;
-    descricao: string;
+interface ProjectsData {
+  itens: (Omit<ProjectItem, "ferramentas" | "tipo"> & {
     ferramentas?: string[];
-    link: string;
-    imagem: string;
-  }[];
+    tipo?: string;
+  })[];
 }
+
+// Eager glob at module level: Vite bundles every screenshot and returns the
+// final hashed URL (already prefixed with the GitHub Pages `base`).
+const imageModules = import.meta.glob<string>(
+  "../assets/projetos/image/*.{png,jpg,jpeg,svg,webp}",
+  { eager: true, import: "default" }
+);
+
+const resolveImage = (fileName: string) =>
+  imageModules[`../assets/projetos/image/${fileName}`];
+
+// Readable names for the skillicons.dev ids used in projetos.json.
+const techNames: Record<string, string> = {
+  react: "React",
+  typescript: "TypeScript",
+  ts: "TypeScript",
+  javascript: "JavaScript",
+  js: "JavaScript",
+  flutter: "Flutter",
+  dart: "Dart",
+  java: "Java",
+  spring: "Spring Boot",
+  postgres: "PostgreSQL",
+  postgresql: "PostgreSQL",
+  mysql: "MySQL",
+  docker: "Docker",
+  nodejs: "Node.js",
+};
+
+function techName(url: string) {
+  const id = new URL(url).searchParams.get("i") ?? url;
+  return techNames[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
+}
+
+const projects: ProjectItem[] = (json as ProjectsData).itens.map((item) => ({
+  ...item,
+  ferramentas: item.ferramentas ?? [],
+  tipo: item.tipo === "site" ? "site" : "repositorio",
+}));
 
 function ProjectsPage() {
-  const [listProjects, setListProjects] = useState<ProjectItem[]>([]);
-  const [imageUrls, setImageUrls] = useState<{ [key: number]: string }>({});
-
-  // Importação dinâmica das imagens
-  const images = import.meta.glob("../assets/projetos/image/*.{png,jpg,jpeg,svg}");
-
-  useEffect(() => {
-    function loadProjects() {
-      const response: ProfileData = json;
-      const projects: ProjectItem[] = response.itens.map(
-        (item) =>
-          new ProjectItem(
-            item.id,
-            item.titulo,
-            item.descricao,
-            item.ferramentas || [],
-            item.link,
-            item.imagem
-          )
-      );
-      setListProjects(projects);
-    }
-    loadProjects();
-  }, []);
-
-  useEffect(() => {
-    if (listProjects.length === 0) return;
-
-    listProjects.forEach((project) => {
-      const path = `../assets/projetos/image/${project.imagem}`;
-      if (images[path]) {
-        images[path]().then((module) => {
-          setImageUrls((prev) => ({
-            ...prev,
-            [project.id]: (module as { default: string }).default,
-          }));
-        });
-      }
-    });
-  }, [listProjects, images]);
-
-  if (listProjects.length === 0) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>Carregando projetos...</p>
-      </div>
-    );
-  }
-
   return (
-    <div id="projects" className="projects">
-      <div className="projects-header">
-        <h1>Meus Projetos</h1>
-        <p>Conheça alguns dos projetos que desenvolvi</p>
-      </div>
-      
-      <div className="projects-grid">
-        {listProjects.map((project) => (
-          <div
-            key={`${project.titulo}-${project.link}`}
-            className="project-card"
-          >
-            <div className="project-image">
-              {imageUrls[project.id] && (
-                <img 
-                  src={imageUrls[project.id]} 
-                  alt={`Preview do projeto ${project.titulo}`} 
-                  className="project-screenshot" 
-                />
-              )}
-              <div className="image-overlay">
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="view-project">
-                  <span>Ver Projeto</span>
-                </a>
-              </div>
-            </div>
-            
-            <div className="project-content">
-              <div className="project-header">
-                <h3>{project.titulo}</h3>
-              </div>
-              
-              <p className="project-description">{project.descricao}</p>
-              
-              <div className="project-technologies">
-                <h4>Tecnologias:</h4>
-                <div className="tech-stack">
-                  {project.ferramentas.map((tech) => (
-                    <div key={tech} className="tech-item">
-                      <img src={tech} alt={`Tecnologia ${tech}`} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="project-actions">
-                <a 
-                  href={project.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="github-link"
+    <section id="projects" className="projects section">
+      <div className="container">
+        <header className="section-head center reveal">
+          <p className="eyebrow">Portfólio</p>
+          <h2 className="section-title">Meus projetos</h2>
+          <p className="section-subtitle">
+            Uma seleção de projetos em back-end, web e mobile.
+          </p>
+        </header>
+
+        <ul className="projects-grid">
+          {projects.map((project, index) => {
+            const imageUrl = resolveImage(project.imagem);
+            return (
+              <li
+                key={project.id}
+                className="project-card reveal"
+                style={revealDelay(Math.min(index % 3, 2) * 0.08)}
+              >
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-media"
+                  tabIndex={-1}
+                  aria-hidden="true"
                 >
-                  <img
-                    src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white"
-                    alt="Ver no GitHub"
-                  />
+                  {imageUrl && (
+                    <img
+                      src={imageUrl}
+                      alt=""
+                      width={1280}
+                      height={720}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </a>
-              </div>
-            </div>
-          </div>
-        ))}
+
+                <div className="project-body">
+                  <h3 className="project-title">{project.titulo}</h3>
+                  <p className="project-description">{project.descricao}</p>
+
+                  {project.ferramentas.length > 0 && (
+                    <ul className="project-tech" aria-label="Tecnologias usadas">
+                      {project.ferramentas.map((tech) => {
+                        const name = techName(tech);
+                        return (
+                          <li key={tech}>
+                            <img src={tech} alt="" width={20} height={20} loading="lazy" />
+                            {name}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                  >
+                    {project.tipo === "site" ? (
+                      <>
+                        <GlobeIcon width={18} height={18} />
+                        Ver site
+                        <ExternalIcon width={15} height={15} className="project-link-ext" />
+                        <span className="sr-only"> do {project.titulo} (abre em nova aba)</span>
+                      </>
+                    ) : (
+                      <>
+                        <GitHubIcon width={18} height={18} />
+                        Ver código
+                        <ExternalIcon width={15} height={15} className="project-link-ext" />
+                        <span className="sr-only"> de {project.titulo} no GitHub (abre em nova aba)</span>
+                      </>
+                    )}
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="projects-more reveal">
+          <a
+            href="https://github.com/ErickDutra?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-secondary"
+          >
+            <GitHubIcon width={18} height={18} />
+            Ver todos no GitHub
+          </a>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
